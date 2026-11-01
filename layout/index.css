@@ -1,3 +1,106 @@
+ /* Reset e Configurações da Seção */
+    .main-section {
+        display: flex;
+        width: 100%;
+        position: relative;
+        background-color: #f4f7f9;
+    }
+
+    /* Lado Esquerdo - 40% (Torna-se fixo durante a rolagem das fotos) */
+    .content-left {
+        background-color: rgba(244, 247, 249, 0.6);
+        width: 40%;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 5%;
+        z-index: 10;
+        box-sizing: border-box;
+    }
+
+    /* Container das Frases Sobrepostas */
+    .carousel-container {
+        overflow: hidden;
+        position: relative;
+        height: 250px;
+        width: 100%;
+        margin-bottom: 20%;
+    }
+    
+    .phrase {
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2c3e50;
+        opacity: 0;
+        margin: 0;
+        animation: fade-loop 12s infinite linear;
+    }
+    
+    .phrase:nth-child(1) { animation-delay: 0s; }
+    .phrase:nth-child(2) { animation-delay: 4s; }
+    .phrase:nth-child(3) { animation-delay: 8s; }
+    
+    @keyframes fade-loop {
+        0% { opacity: 0; }
+        5% { opacity: 1; }
+        30% { opacity: 1; }
+        35% { opacity: 0; }
+        100% { opacity: 0; }
+    }
+    
+    /* Lado Direito - 60% Modificado para trilho de Scroll */
+    .content-right {
+        width: 60%;
+        position: relative;
+        height: 300vh; /* Altura de 3 telas para dar espaço ao scroll das 3 fotos */
+    }
+
+    /* Container Interno Sticky para segurar as imagens na tela */
+    .sticky-stack-container {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1000px; /* Ativa o ambiente 3D */
+        overflow: hidden;
+    }
+    
+    /* Configuração Base dos Cards de Imagem */
+    .image-card {
+        position: absolute;
+        width: 65%;
+        height: 70vh;
+        background-position: center;        
+        background-size: cover;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        transition: transform 0.1s ease-out, opacity 0.3s ease;
+        will-change: transform, opacity;
+    }
+
+    /* Efeito de Transição Suave (Fade) vindo da esquerda */
+    .sticky-stack-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 15%;
+        height: 100%;
+        z-index: 5;
+        background: linear-gradient(to right, rgba(244, 247, 249, 1), rgba(244, 247, 249, 0));
+        pointer-events: none;
+    }
+
+
 /* base das configuracoes */
     :root {
         --bg-color: #0d1117;
@@ -632,7 +735,7 @@
     }
     
     .social-links a {
-        color: white;
+        color: #000000;
         text-decoration: none;
         transition: color 0.3s;
     }
@@ -644,7 +747,7 @@
 /* footer */
     footer {       
         background: rgba(212, 212, 212, 0.8);
-        color: white;
+        color: #000000;
         text-align: center;
         padding: 2rem;
         }

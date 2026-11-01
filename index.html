@@ -18,8 +18,8 @@
     
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="layout/index.css">
-    <link rel="stylesheet" type="text/css" href="layout/blocos experiencia.css">
-    <link rel="stylesheet" type="text/css" href="layout/linha-do-tempo.css">
+    <link rel="stylesheet" type="text/css" href="layout/css/blocos experiencia.css">
+    <link rel="stylesheet" type="text/css" href="layout/css/linha-do-tempo.css">
     <script src="layout/index.js" defer></script>
 </head>
 <body> 
@@ -43,6 +43,7 @@
 <canvas id="canvas-network"></canvas>
 
 <header> 
+    <section class="main-section">
     <div class="content-left">
         <div class="profile-info">
             <h1>Vinycius Assis Fonseca</h1>
@@ -62,11 +63,19 @@
         </ul>
         </nav>
     </div>
-
-    <div class="content-right">
-        <img src="layout/image.png" class="img-perfil">
+  
+    <!-- Lado Direito - 60% com Trilho de Scroll e Pilha de Imagens -->
+    <div class="content-right" id="image-scroll-track">
+        <div class="sticky-stack-container">
+            <!-- Pilha com as 3 Imagens -->
+            <div class="image-card" style="background-image: url('layout/images/IMG_20260914_074303.jpg');"></div>
+            <div class="image-card" style="background-image: url('layout/images/IMG_20260708_145501.jpg');"></div>
+            <div class="image-card" style="background-image: url('layout/images/IMG_20260704_163224.jpg');"></div>
+        </div>
     </div>
-    
+
+</section>
+
 </header>
 
 <main>  
@@ -601,7 +610,7 @@
                             <span class="tag">Json</span>
                             <span class="tag">Django</span>
                         </div>
-                        <a href="projetos/projeto.html?id=projeto1" class="btn-detalhes">Ver Detalhes</a>
+                        
                     </div>
                 </article>
 
@@ -616,7 +625,7 @@
                             <span class="tag">gemini</span>
                             <span class="tag">Python</span>
                         </div>
-                        <a href="layout/projetos/Stride.html" class="btn-detalhes">Detalhes</a>
+                       
                     </div>
                 </article>
 
@@ -636,7 +645,7 @@
                             <span class="tag">Jupyter</span>
                             <span class="tag">DockerHub</span>
                         </div>
-                        <a href="layout/projetos/docker.html" class="btn-detalhes">Detalhes</a>
+                       
                     </div>
                 </article>
 
@@ -650,7 +659,7 @@
                             <span class="tag">Python</span>
                             <span class="tag">TensorFlow</span>
                         </div>
-                        <a href="layout/projetos/Ml-recomendation.html" class="btn-detalhes">Ver Detalhes</a>
+                        
                     </div>
                 </article>
 
@@ -671,7 +680,7 @@
                             <span class="tag">HTML</span>
                             <span class="tag">CSS</span>
                         </div>
-                        <a href="layout/projetos/Daillyflix.html" class="btn-detalhes">Ver Detalhes</a>
+                        
                     </div>
                 </article>
 
@@ -686,7 +695,7 @@
                             <span class="tag">Python</span>
                             <span class="tag">tensorflow</span>
                         </div>
-                        <a href="layout/projetos/ML-Transfer-Learning.html" class="btn-detalhes">Detalhes</a>
+                       
                     </div>
                 </article>
                 
@@ -758,14 +767,54 @@
 <footer>
         <p>&copy; 2026 Vinycius Assis Fonseca. Todos os direitos reservados.</p>
         <nav class="social-links">
-            <a href="#" aria-label="GitHub">GitHub</a>
-            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            <a href="https://github.com./vinyassis01" aria-label="GitHub">GitHub</a>
+            <a href="https://www.linkedin.com/in/vinycius-assis-fonseca-a74847272/" aria-label="LinkedIn">LinkedIn</a>
             <a href="#" aria-label="Twitter">Twitter</a>
             <a href="#" aria-label="Instagram">Instagram</a>
         </nav>
 </footer>
 
 <script>
+    const track = document.getElementById('image-scroll-track');
+    const cards = document.querySelectorAll('.image-card');
+
+    window.addEventListener('scroll', () => {
+        // Calcula o progresso de rolagem dentro do container direito
+        const rect = track.getBoundingClientRect();
+        const trackHeight = rect.height - window.innerHeight;
+        const scrolledIntoTrack = -rect.top;
+        
+        let progress = scrolledIntoTrack / trackHeight;
+        progress = Math.max(0, Math.min(0.2, progress));
+
+        cards.forEach((card, index) => {
+            if (index === 0) {
+                // Primeira Imagem: Abre para a ESQUERDA e inclina para baixo
+                let tx = progress * -380; // Deslocamento horizontal
+                let ty = progress * 80;   // Deslocamento vertical
+                let rot = progress * -45; // Rotação do leque (graus)
+                card.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotate(${rot}deg)`;
+            } 
+            else if (index === 1) {
+                // Segunda Imagem: Permanece mais centralizada, subindo levemente
+                let ty = progress * -30;
+                let rot = progress * 2;   // Leve inclinação para quebrar a simetria
+                card.style.transform = `translate3d(0px, ${ty}px, 0px) rotate(${rot}deg)`;
+            } 
+            else if (index === 2) {
+                // Terceira Imagem: Abre para a DIREITA e inclina para cima
+                let tx = progress * 480;  // Deslocamento horizontal
+                let ty = progress * -80;   // Deslocamento vertical
+                let rot = progress * 65;  // Rotação do leque (graus)
+                card.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotate(${rot}deg)`;
+            }
+        });
+    });
+
+
+
+
+   
     // animacao de load da pagina
     const terminalText = document.getElementById('terminal-text');
     const loader = document.getElementById('terminal-loader');
