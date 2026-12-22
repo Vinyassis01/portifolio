@@ -1,1391 +1,1036 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Vinycius Assis — Desenvolvedor Full Stack. Python, Django, Rust, Docker, Machine Learning. Soluções práticas para problemas reais.">
-  <meta name="google-site-verification" content="hdX-_iJA5gAE7qpcAsY92Bz90ILfyGTPxFaykcVOmMA" />
-  <title>Vinycius Assis | Desenvolvedor Full Stack</title>
-  <meta property="og:site_name" content="Vinycius Assis | Desenvolvedor">
-  <meta property="og:title" content="Vinycius Assis | Desenvolvedor Full Stack">
-  <meta property="og:description" content="Python, Django, Rust, Docker, Machine Learning. Soluções práticas para problemas reais.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://vinyassis01.github.io/portifolio/">
-  <link rel="icon" type="image/png" href="/layout/favicon.png">
-  <link rel="apple-touch-icon" href="/layout/favicon.png">
-  <meta name="robots" content="index, follow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css">
-  <style>
-    /* Page-specific styles using only design tokens */
-    .hero {
-      padding: var(--space-20) 0 var(--space-16);
-      text-align: center;
-    }
-    .hero-title {
-      max-width: 800px;
-      margin: 0 auto var(--space-6);
-    }
-    .hero-subtitle {
-      max-width: 60ch;
-      margin: 0 auto var(--space-10);
-    }
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-4);
-      justify-content: center;
-    }
-    .section {
-      padding: var(--space-16) 0;
-    }
-    .section-header {
-      text-align: center;
-      max-width: 60ch;
-      margin: 0 auto var(--space-12);
-    }
-    .section-title {
-      margin-bottom: var(--space-3);
-    }
-    .section-desc {
-      color: var(--color-text-secondary);
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-6);
-    }
-    @media (max-width: 1024px) {
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .features-grid { grid-template-columns: 1fr; }
-    }
-    .feature-card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-md);
-      background: var(--color-brand-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: var(--space-4);
-      color: var(--color-brand);
-    }
-    .feature-title {
-      margin-bottom: var(--space-2);
-    }
-    .feature-desc {
-      flex: 1;
-      color: var(--color-text-secondary);
-      margin-bottom: var(--space-4);
-    }
-    .projects-section {
-      background: var(--color-neutral-50);
-      border-top: 1px solid var(--color-border-subtle);
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-6);
-    }
-    @media (max-width: 768px) {
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-    .project-card {
-      display: flex;
-      flex-direction: column;
-    }
-    .project-image {
-      aspect-ratio: 16 / 10;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      background: var(--color-neutral-200);
-      overflow: hidden;
-    }
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform var(--transition-slow);
-    }
-    .project-card:hover .project-image img {
-      transform: scale(1.03);
-    }
-    .project-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: var(--space-5);
-    }
-    .project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-bottom: var(--space-3);
-    }
-    .project-title {
-      margin-bottom: var(--space-2);
-    }
-    .project-desc {
-      flex: 1;
-      color: var(--color-text-secondary);
-      margin-bottom: var(--space-4);
-    }
-    .testimonial {
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-8);
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .testimonial-quote {
-      font-size: var(--text-xl);
-      line-height: var(--leading-relaxed);
-      color: var(--color-text-primary);
-      margin-bottom: var(--space-6);
-    }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-3);
-    }
-    .testimonial-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-circle);
-      background: var(--color-brand-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-brand);
-      font-weight: var(--weight-semibold);
-      font-size: var(--text-lg);
-    }
-    .testimonial-info {
-      text-align: left;
-    }
-    .testimonial-name {
-      font-weight: var(--weight-semibold);
-      color: var(--color-text-primary);
-    }
-    .testimonial-role {
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
-    }
-    .cta-section {
-      text-align: center;
-      padding: var(--space-20) 0;
-    }
-    .cta-title {
-      max-width: 60ch;
-      margin: 0 auto var(--space-4);
-    }
-    .cta-desc {
-      max-width: 50ch;
-      margin: 0 auto var(--space-8);
-      color: var(--color-text-secondary);
-    }
-    .cta-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-4);
-      justify-content: center;
-    }
-    .footer {
-      background: var(--color-neutral-950);
-      color: var(--color-neutral-300);
-      padding: var(--space-16) 0 var(--space-8);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr repeat(3, 1fr);
-      gap: var(--space-10);
-      margin-bottom: var(--space-12);
-    }
-    @media (max-width: 768px) {
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 480px) {
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-    .footer-brand {
-      max-width: 300px;
-    }
-    .footer-logo {
-      font-size: var(--text-xl);
-      font-weight: var(--weight-semibold);
-      color: var(--color-neutral-0);
-      margin-bottom: var(--space-3);
-    }
-    .footer-tagline {
-      color: var(--color-neutral-500);
-      font-size: var(--text-sm);
-      line-height: var(--leading-relaxed);
-    }
-    .footer-column-title {
-      font-size: var(--text-sm);
-      font-weight: var(--weight-semibold);
-      color: var(--color-neutral-100);
-      text-transform: uppercase;
-      letter-spacing: var(--tracking-widest);
-      margin-bottom: var(--space-4);
-    }
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    .footer-links a {
-      color: var(--color-neutral-400);
-      text-decoration: none;
-      font-size: var(--text-sm);
-      transition: color var(--transition-fast);
-    }
-    .footer-links a:hover {
-      color: var(--color-brand);
-    }
-    .footer-bottom {
-      border-top: 1px solid var(--color-neutral-800);
-      padding-top: var(--space-6);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-4);
-    }
-    .footer-copyright {
-      font-size: var(--text-sm);
-      color: var(--color-neutral-500);
-    }
-    .footer-social {
-      display: flex;
-      gap: var(--space-3);
-    }
-    .footer-social a {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-circle);
-      background: var(--color-neutral-800);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-neutral-400);
-      transition: all var(--transition-fast);
-    }
-    .footer-social a:hover {
-      background: var(--color-brand);
-      color: var(--color-text-inverse);
-    }
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: var(--z-sticky);
-      background: rgba(248, 249, 250, 0.9);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--color-border-subtle);
-      height: var(--nav-height);
-    }
-    @media (prefers-color-scheme: dark) {
-      .nav {
-        background: rgba(20, 22, 24, 0.9);
-        border-bottom: 1px solid var(--color-border-default);
-      }
-    }
-    .nav-container {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 0 var(--space-section-x);
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo {
-      font-weight: var(--weight-semibold);
-      font-size: var(--text-lg);
-      color: var(--color-text-primary);
-      text-decoration: none;
-    }
-    .nav-logo:hover {
-      color: var(--color-brand);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: var(--space-8);
-      list-style: none;
-    }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-    }
-    .nav-links a {
-      color: var(--color-text-secondary);
-      text-decoration: none;
-      font-size: var(--text-sm);
-      font-weight: var(--weight-medium);
-      transition: color var(--transition-fast);
-    }
-    .nav-links a:hover {
-      color: var(--color-brand);
-    }
-    .nav-cta {
-      display: none;
-    }
-    @media (max-width: 640px) {
-      .nav-cta { display: inline-flex; }
-    }
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: var(--space-4);
-      padding: var(--space-2) var(--space-3);
-      background: var(--color-brand);
-      color: var(--color-text-inverse);
-      border-radius: var(--radius-md);
-      z-index: var(--z-tooltip);
-      text-decoration: none;
-      font-weight: var(--weight-medium);
-    }
-    .skip-link:focus {
-      top: var(--space-4);
-    }
-
-    /* ============================================================
-       Experience Carousel / Timeline — adapted to design tokens
-       ============================================================ */
-    .experience-carousel {
-      margin-top: var(--space-16);
-    }
-    .carrossel-wrapper {
-      position: relative;
-      width: 100%;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-    }
-    .linha {
-      margin-left: 5%;
-      margin-right: 5%;
-      display: flex;
-      flex-direction: row;
-      gap: var(--space-2);
-      padding: var(--space-1);
-      position: relative;
-      width: max-content;
-      z-index: 2;
-      animation: rolagemInfinita 40s linear infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .linha { animation: none; }
-    }
-    .linha:hover {
-      animation-play-state: paused;
-    }
-    .linha-item {
-      padding: var(--space-2);
-      margin: var(--space-1);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      min-height: 100px;
-      position: relative;
-      background-color: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      transition: transform var(--transition-base), border-color var(--transition-fast), box-shadow var(--transition-base);
-      overflow: hidden;
-      align-items: center;
-      justify-content: center;
-      min-width: 140px;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
-    }
-    .linha-item:hover {
-      transform: translateY(-4px);
-      border-color: var(--color-border-focus);
-      box-shadow: var(--shadow-md);
-    }
-    .linha-item-none {
-      border: none;
-      background-color: transparent;
-      min-width: 140px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100px;
-      position: relative;
-    }
-    .xp-itens {
-      font-size: var(--text-sm);
-      line-height: var(--leading-normal);
-      color: var(--color-text-secondary);
-    }
-    .linha-item p {
-      margin: 0;
-      display: flex;
-      text-align: center;
-    }
-    .linha-item li {
-      list-style: upper-roman;
-      margin-right: var(--space-2);
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
-    }
-    .date-item {
-      color: var(--color-text-primary);
-      margin: 0 0 var(--space-2);
-      display: block;
-      font-size: var(--text-base);
-      font-weight: var(--weight-semibold);
-    }
-    .img-item {
-      height: 80px;
-      width: 80px;
-      border-radius: var(--radius-md);
-      object-fit: cover;
-    }
-    .img-destaque {
-      padding: var(--space-1);
-      height: 100px;
-      width: 100px;
-      border-radius: var(--radius-circle);
-      object-fit: cover;
-    }
-    .item-curto { max-width: 180px; }
-    .item-longo { min-height: 220px; }
-    .item-longo2 { min-height: 260px; max-width: 160px; }
-    .item-redondo { min-height: 120px; min-width: 120px; border-radius: var(--radius-circle); }
-
-    .timeline {
-      position: relative;
-      max-width: 100%;
-      margin-left: var(--space-2);
-    }
-    .timeline::after {
-      content: '';
-      position: absolute;
-      height: 3px;
-      background-color: var(--color-border-default);
-      top: 12px;
-      bottom: 12px;
-      left: 4px;
-      margin-left: 2px;
-      z-index: 1;
-      border-radius: 2px;
-    }
-
-    @keyframes rolagemInfinita {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ============================================================
-       Network Canvas — particle background
-       ============================================================ */
-    #canvas-network {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-      background: transparent;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #canvas-network { display: none; }
-    }
-  </style>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soluções em sites profissionais, Automação de processos, Coleta de dados para pequenas e médias empresas">
+    <meta name="google-site-verification" content="hdX-_iJA5gAE7qpcAsY92Bz90ILfyGTPxFaykcVOmMA" />
+    <title>Vinycius Assis | Desenvolvedor | Solucoes para sua empresa</title>
+    <meta property="og:site_name" content="Vinycius Assis | Desenvolvedor">
+    <meta property="og:title" content="Vinycius Assis | Desenvolvedor | Soluções para sua empresa">
+    <meta property="og:description" content="Sites profissionais, Automação de processos, Coleta de dados para pequenas e médias empresas">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://vinyassis01.github.io/portifolio/layout/image.png">
+    <meta property="og:url" content="https://vinyassis01.github.io/portifolio/">
+    <link rel="icon" type="image/png" href="/layout/favicon.png">
+    <link rel="apple-touch-icon" href="/layout/favicon.png">    
+    <meta name="robots" content="index, follow">
+    
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="layout/index.css">
+    <link rel="stylesheet" type="text/css" href="layout/css/blocos experiencia.css">
+    <link rel="stylesheet" type="text/css" href="layout/css/linha-do-tempo.css">
+    <script src="layout/index.js" defer></script>
 </head>
-<body>
-  <a href="#main" class="skip-link">Pular para o conteúdo principal</a>
-
-  <!-- Network Canvas Background -->
-  <canvas id="canvas-network" aria-hidden="true"></canvas>
-
-  <!-- Navigation -->
-  <nav class="nav" role="navigation" aria-label="Navegação principal">
-    <div class="nav-container">
-      <a href="#" class="nav-logo" aria-label="Vinycius Assis — Início">VA</a>
-      <ul class="nav-links">
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#sobre">Experiência</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-      <a href="#contato" class="btn btn-primary btn-sm nav-cta">Vamos conversar</a>
+<body> 
+<!-- Loader de Terminal Moderno -->
+    <div id="terminal-loader">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">vinycius@portfolio: ~</span>
+            </div>
+            <div id="terminal-content">
+                <div id="terminal-text"></div>
+                <span class="cursor"></span>
+            </div>
+        </div>
     </div>
-  </nav>
 
-  <!-- Main Content -->
-  <main id="main">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 id="hero-title" class="text-display text-display-4xl text-primary hero-title">
-          Desenvolvo software que resolve problemas reais
-        </h1>
-        <p class="text-body-lg text-secondary hero-subtitle">
-          Python, Django, Rust, Docker e Machine Learning. Mais de 2 anos transformando ideias complexas em produtos que funcionam — do backend à infraestrutura, do modelo ao deploy.
-        </p>
-        <div class="hero-cta-group">
-          <a href="#contato" class="btn btn-primary btn-lg">Iniciar um projeto</a>
-          <a href="#projetos" class="btn btn-outline btn-lg">Ver meu trabalho</a>
+<!-- efeito de network de background -->
+<canvas id="canvas-network"></canvas>
+
+<header> 
+    <section class="main-section">
+    <div class="content-left">
+        <div class="profile-info">
+            <h1>Vinycius Assis Fonseca</h1>
+            <p>Dev Full Stack & Python & Docker & Rust </p>
         </div>
-      </div>
-    </section>
-
-    <!-- Features/Highlights Section -->
-    <section class="section" aria-labelledby="features-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="features-title" class="text-heading-1 section-title">O que eu faço</h2>
-          <p class="text-body section-desc">Não vendo horas — entrego resultados. Cada projeto passa por arquitetura pensada, código limpo e testes reais antes de chegar em produção.</p>
-        </header>
-        <div class="features-grid">
-          <article class="card card-interactive card-padded feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-              </svg>
-            </div>
-            <h3 class="text-heading-3 feature-title">APIs & Backend</h3>
-            <p class="text-body feature-desc">Django REST Framework, FastAPI, GraphQL. Arquitetura limpa, autenticação robusta, documentação automática e performance desde o primeiro commit.</p>
-            <div class="flex gap-2">
-              <span class="badge badge-brand">Django</span>
-              <span class="badge badge-neutral">FastAPI</span>
-              <span class="badge badge-neutral">PostgreSQL</span>
-            </div>
-          </article>
-
-          <article class="card card-interactive card-padded feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                <path d="M2 17l10 5 10-5"></path>
-                <path d="M2 12l10 5 10-5"></path>
-              </svg>
-            </div>
-            <h3 class="text-heading-3 feature-title">Machine Learning & Dados</h3>
-            <p class="text-body feature-desc">Do protótipo ao deploy: TensorFlow, scikit-learn, pipelines de dados, feature engineering, MLOps com Docker e monitoramento de drift.</p>
-            <div class="flex gap-2">
-              <span class="badge badge-brand">TensorFlow</span>
-              <span class="badge badge-neutral">scikit-learn</span>
-              <span class="badge badge-success">MLOps</span>
-            </div>
-          </article>
-
-          <article class="card card-interactive card-padded feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-              </svg>
-            </div>
-            <h3 class="text-heading-3 feature-title">Sistemas em Rust</h3>
-            <p class="text-body feature-desc">CLI tools, serviços de alta performance, WebAssembly. Ownership model elimina classes de bugs antes do código rodar.</p>
-            <div class="flex gap-2">
-              <span class="badge badge-brand">Rust</span>
-              <span class="badge badge-neutral">Actix</span>
-              <span class="badge badge-neutral">WASM</span>
-            </div>
-          </article>
-
-          <article class="card card-interactive card-padded feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-            </div>
-            <h3 class="text-heading-3 feature-title">Infra & DevOps</h3>
-            <p class="text-body feature-desc">Docker, Docker Compose, GitHub Actions, Kubernetes básico. CI/CD que roda testes, builda imagens e deploya sem surpresas.</p>
-            <div class="flex gap-2">
-              <span class="badge badge-brand">Docker</span>
-              <span class="badge badge-neutral">GitHub Actions</span>
-              <span class="badge badge-neutral">Kubernetes</span>
-            </div>
-          </article>
-
-          <article class="card card-interactive card-padded feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <h3 class="text-heading-3 feature-title">Mentoria & Code Review</h3>
-            <p class="text-body feature-desc">Ajudando devs júnior e times a escrever código mais limpo, testável e manutenível. PR reviews com foco em arquitetura e boas práticas.</p>
-            <div class="flex gap-2">
-              <span class="badge badge-success">Mentoria</span>
-              <span class="badge badge-neutral">Code Review</span>
-              <span class="badge badge-neutral">Clean Code</span>
-            </div>
-          </article>
-
-          <article class="card card-interactive card-padded feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-              </svg>
-            </div>
-            <h3 class="text-heading-3 feature-title">Automação & Scraping</h3>
-            <p class="text-body feature-desc">Scripts que economizam horas manuais: coleta de dados, ETL, bots, integrações entre sistemas legados e APIs modernas.</p>
-            <div class="flex gap-2">
-              <span class="badge badge-brand">Python</span>
-              <span class="badge badge-neutral">BeautifulSoup</span>
-              <span class="badge badge-neutral">Playwright</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projetos" class="section projects-section" aria-labelledby="projects-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="projects-title" class="text-heading-1 section-title">Projetos recentes</h2>
-          <p class="text-body section-desc">Uma amostra do que construí. Cada projeto resolveu um problema específico — do MVP ao sistema em produção.</p>
-        </header>
-        <div class="projects-grid">
-          <article class="card card-interactive project-card">
-            <div class="project-image">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%23e9ecef' width='400' height='250'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='16' fill='%23868e96'%3EBoiAPI Dashboard%3C/text%3E%3C/svg%3E" alt="Preview do BoiAPI — dashboard de dados do agronegócio" loading="lazy">
-            </div>
-            <div class="project-content">
-              <div class="project-meta">
-                <span class="badge badge-brand">Django REST</span>
-                <span class="badge badge-neutral">PostgreSQL</span>
-                <span class="badge badge-neutral">Docker</span>
-              </div>
-              <h3 class="text-heading-3 project-title">BoiAPI — Dados do agronegócio</h3>
-              <p class="text-body project-desc">API pública que agrega preços da arroba do boi e categorias relacionadas. Usada por sistemas de gestão rural para decisões de compra/venda baseadas em dados reais.</p>
-              <a href="#" class="btn btn-secondary btn-sm">Ver no GitHub</a>
-            </div>
-          </article>
-
-          <article class="card card-interactive project-card">
-            <div class="project-image">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%23e9ecef' width='400' height='250'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='16' fill='%23868e96'%3EDailyFlix Web%3C/text%3E%3C/svg%3E" alt="Preview do DailyFlix — diário pessoal estilo Netflix" loading="lazy">
-            </div>
-            <div class="project-content">
-              <div class="project-meta">
-                <span class="badge badge-brand">Django</span>
-                <span class="badge badge-neutral">MySQL</span>
-                <span class="badge badge-neutral">HTMX</span>
-              </div>
-              <h3 class="text-heading-3 project-title">DailyFlix — Diário visual</h3>
-              <p class="text-body project-desc">Aplicação web para organizar fotos e vídeos pessoais no formato de séries. Upload, tags, busca e uma experiência de navegação que lembra streaming — mas para suas memórias.</p>
-              <a href="#" class="btn btn-secondary btn-sm">Ver no GitHub</a>
-            </div>
-          </article>
-
-          <article class="card card-interactive project-card">
-            <div class="project-image">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%23e9ecef' width='400' height='250'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='16' fill='%23868e96'%3EJupyter Docker Env%3C/text%3E%3C/svg%3E" alt="Preview do ambiente Docker para Jupyter com TensorFlow" loading="lazy">
-            </div>
-            <div class="project-content">
-              <div class="project-meta">
-                <span class="badge badge-brand">Docker</span>
-                <span class="badge badge-neutral">TensorFlow</span>
-                <span class="badge badge-success">Multi-stage</span>
-              </div>
-              <h3 class="text-heading-3 project-title">Jupyter Docker Environment</h3>
-              <p class="text-body project-desc">Imagem Docker multi-stage otimizada (Alpine + Python slim) com JupyterLab, TensorFlow, scikit-learn e ferramentas de debugging. Pronta para CI/CD e desenvolvimento reprodutível.</p>
-              <a href="#" class="btn btn-secondary btn-sm">Ver no Docker Hub</a>
-            </div>
-          </article>
-
-          <article class="card card-interactive project-card">
-            <div class="project-image">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%23e9ecef' width='400' height='250'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='16' fill='%23868e96'%3ESTRIDE + Gemini%3C/text%3E%3C/svg%3E" alt="Preview do STRIDE — análise de vulnerabilidades com IA" loading="lazy">
-            </div>
-            <div class="project-content">
-              <div class="project-meta">
-                <span class="badge badge-brand">Python</span>
-                <span class="badge badge-neutral">Gemini API</span>
-                <span class="badge badge-warning">Security</span>
-              </div>
-              <h3 class="text-heading-3 project-title">STRIDE Analyzer</h3>
-              <p class="text-body project-desc">Ferramenta que recebe código-fonte e aplica o modelo STRIDE de ameaças usando a API do Gemini. Gera relatório categorizado: Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege.</p>
-              <a href="#" class="btn btn-secondary btn-sm">Ver no GitHub</a>
-            </div>
-          </article>
-        </div>
-        <div style="text-align: center; margin-top: var(--space-10);">
-          <a href="https://github.com/Vinyassis01" class="btn btn-outline btn-lg" target="_blank" rel="noopener">Ver todos os projetos no GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience / Timeline Carousel Section -->
-    <section id="sobre" class="section" aria-labelledby="experience-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="experience-title" class="text-heading-1 section-title">Minha jornada</h2>
-          <p class="text-body section-desc">Uma linha do tempo visual da evolução — do primeiro \"Hello World\" até sistemas em produção. Passe o mouse para pausar.</p>
-        </header>
-
-        <!-- Testimonials -->
-        <div style="margin-bottom: var(--space-16);">
-          <blockquote class="testimonial">
-            <p class="testimonial-quote">"O Vinycius tem uma capacidade rara de entender o problema de negócio antes de escrever uma linha de código. Entregou uma API que escalou sem dor de cabeça e ainda documentou tudo para o time assumir."</p>
-            <footer class="testimonial-author">
-              <div class="testimonial-avatar" aria-hidden="true">RC</div>
-              <div class="testimonial-info">
-                <div class="testimonial-name">Rafael Costa</div>
-                <div class="testimonial-role">CTO @ AgroTech Solutions</div>
-              </div>
-            </footer>
-          </blockquote>
-          <blockquote class="testimonial" style="margin-top: var(--space-8);">
-            <p class="testimonial-quote">"Mentoria direta ao ponto. Em poucas sessões organizamos a arquitetura do projeto, definimos padrões de commit e CI, e o time ganhou autonomia. Recomendo para times pequenos que precisam de estrutura."</p>
-            <footer class="testimonial-author">
-              <div class="testimonial-avatar" aria-hidden="true">ML</div>
-              <div class="testimonial-info">
-                <div class="testimonial-name">Mariana Lopes</div>
-                <div class="testimonial-role">Tech Lead @ Fintech Startup</div>
-              </div>
-            </footer>
-          </blockquote>
-        </div>
-
-        <!-- Experience Carousel -->
-        <div class="experience-carousel" role="region" aria-label="Linha do tempo de experiência">
-          <div class="carrossel-wrapper">
-            <div class="timeline">
-              <div class="linha" id="experience-track">
-                <!-- Spacer items for smooth loop start -->
-                <div class="linha-item-none"></div>
-                <div class="linha-item-none"></div>
-
-                <!-- 2023 -->
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">06/23</h4>
-                  <p class="xp-itens">Começando pela base: Lógica, Variáveis e controle de fluxo</p>
-                  <img src="layout/images/logica-e-controle-de-fluxo.png" class="img-item" alt="Certificado lógica de programação">
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">08/23</h4>
-                  <p class="xp-itens">Começando com Python: Estruturas de dados e fluxo de programas</p>
-                </div>
-
-                <div class="linha-item">
-                  <h4 class="date-item">10/23</h4>
-                  <p class="xp-itens">Backend AI Python: tipagem e classes em Python, IA para desenvolvimento</p>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/backend-python.jpg" class="img-destaque" alt="Certificado Backend Python">
-                </div>
-
-                <!-- 2024 -->
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">02/24</h4>
-                  <p class="xp-itens">Introdução a IA e Machine Learning</p>
-                  <ul>
-                    <li>Perceptrons e Transformers</li>
-                    <li>Aprendizado de máquina</li>
-                    <li>Visão Computacional</li>
-                    <li>Redes Neurais</li>
-                    <li>Arquiteturas de IA</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">02/24</h4>
-                  <p class="xp-itens">Projeto WebIta: Sistema para e-commerce de produtos locais</p>
-                  <ul>
-                    <li>Arquitetura</li>
-                    <li>Design</li>
-                    <li>Modularidade</li>
-                    <li>Performance</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">03/24</h4>
-                  <p class="xp-itens">Visão Computacional com YOLO</p>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">05/24</h4>
-                  <p class="xp-itens">Bootcamp: Machine Learning Training</p>
-                  <ul>
-                    <li>TensorFlow</li>
-                    <li>Scikit-learn</li>
-                  </ul>
-                  <img src="layout/images/bootcamp-machine-learning.jpg" class="img-destaque" alt="Certificado Bootcamp ML">
-                </div>
-
-                <div class="linha-item">
-                  <h4 class="date-item">06/24</h4>
-                  <p class="xp-itens">Projeto STRIDE: vulnerabilidades em sistemas web</p>
-                </div>
-
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">08/24</h4>
-                  <p class="xp-itens">Projeto YOLO: Reconhecimento facial e identificação</p>
-                  <ul>
-                    <li>Identificação</li>
-                    <li>Avaliação</li>
-                    <li>Classificação</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/YOLO.jpg" class="img-destaque" alt="Certificado YOLO">
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">10/24</h4>
-                  <p class="xp-itens">Freelancer: 99 Freelas — Desenvolvedor, serviços de qualidade e acessíveis</p>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">12/24</h4>
-                  <p class="xp-itens">BootCamp: Azure AI</p>
-                </div>
-
-                <!-- 2025 -->
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">02/25</h4>
-                  <p class="xp-itens">Docker</p>
-                  <ul>
-                    <li>Containers</li>
-                    <li>Imagens</li>
-                    <li>Builds</li>
-                    <li>Docker Hub</li>
-                    <li>Docker Compose</li>
-                    <li>Multi Stage</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">03/25</h4>
-                  <p class="xp-itens">Projeto: Docker Jupyter Environment</p>
-                  <ul>
-                    <li>Docker Host</li>
-                    <li>Supply Chain</li>
-                    <li>Jupyter</li>
-                    <li>TensorFlow</li>
-                    <li>Python</li>
-                    <li>Alpine Linux</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/docker-jupyter.png" class="img-destaque" alt="Certificado Docker Jupyter">
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">06/25</h4>
-                  <p class="xp-itens">Curso: Redes Neurais e Perceptrons</p>
-                  <ul>
-                    <li>Arquiteturas de RNN's</li>
-                    <li>Redes do tipo Adaline e Madaline</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">09/25</h4>
-                  <p class="xp-itens">Projeto: DailyFlix — Anotações pessoais no estilo Netflix</p>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">11/25</h4>
-                  <p class="xp-itens">Projeto: BoiAPI — Dados nacionais do mercado de Bovinocultura</p>
-                  <img src="layout/images/boiapi.png" class="img-item" alt="BoiAPI screenshot">
-                </div>
-
-                <!-- 2026 -->
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">01/26</h4>
-                  <p class="xp-itens">Rust</p>
-                  <ul>
-                    <li>Ownership</li>
-                    <li>Borrow</li>
-                    <li>Cargo</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">02/26</h4>
-                  <p class="xp-itens">Freelancer: GetNinjas — Desenvolvedor, serviços de qualidade e acessíveis</p>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">04/26</h4>
-                  <p class="xp-itens">DRF: APIs de alto desempenho</p>
-                  <img src="layout/servicos/Django REST.svg" class="img-item" alt="Django REST Framework">
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">06/26</h4>
-                  <p class="xp-itens">Iced: Interfaces dinâmicas com Rust</p>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/iced.jpg" class="img-destaque" alt="Iced Rust GUI">
-                </div>
-
-                <!-- Duplicate for seamless loop -->
-                <div class="linha-item-none"></div>
-                <div class="linha-item-none"></div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">06/23</h4>
-                  <p class="xp-itens">Começando pela base: Lógica, Variáveis e controle de fluxo</p>
-                  <img src="layout/images/logica-e-controle-de-fluxo.png" class="img-item" alt="Certificado lógica de programação">
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">08/23</h4>
-                  <p class="xp-itens">Começando com Python: Estruturas de dados e fluxo de programas</p>
-                </div>
-
-                <div class="linha-item">
-                  <h4 class="date-item">10/23</h4>
-                  <p class="xp-itens">Backend AI Python: tipagem e classes em Python, IA para desenvolvimento</p>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/backend-python.jpg" class="img-destaque" alt="Certificado Backend Python">
-                </div>
-
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">02/24</h4>
-                  <p class="xp-itens">Introdução a IA e Machine Learning</p>
-                  <ul>
-                    <li>Perceptrons e Transformers</li>
-                    <li>Aprendizado de máquina</li>
-                    <li>Visão Computacional</li>
-                    <li>Redes Neurais</li>
-                    <li>Arquiteturas de IA</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">02/24</h4>
-                  <p class="xp-itens">Projeto WebIta: Sistema para e-commerce de produtos locais</p>
-                  <ul>
-                    <li>Arquitetura</li>
-                    <li>Design</li>
-                    <li>Modularidade</li>
-                    <li>Performance</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">03/24</h4>
-                  <p class="xp-itens">Visão Computacional com YOLO</p>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">05/24</h4>
-                  <p class="xp-itens">Bootcamp: Machine Learning Training</p>
-                  <ul>
-                    <li>TensorFlow</li>
-                    <li>Scikit-learn</li>
-                  </ul>
-                  <img src="layout/images/bootcamp-machine-learning.jpg" class="img-destaque" alt="Certificado Bootcamp ML">
-                </div>
-
-                <div class="linha-item">
-                  <h4 class="date-item">06/24</h4>
-                  <p class="xp-itens">Projeto STRIDE: vulnerabilidades em sistemas web</p>
-                </div>
-
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">08/24</h4>
-                  <p class="xp-itens">Projeto YOLO: Reconhecimento facial e identificação</p>
-                  <ul>
-                    <li>Identificação</li>
-                    <li>Avaliação</li>
-                    <li>Classificação</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/YOLO.jpg" class="img-destaque" alt="Certificado YOLO">
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">10/24</h4>
-                  <p class="xp-itens">Freelancer: 99 Freelas — Desenvolvedor, serviços de qualidade e acessíveis</p>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">12/24</h4>
-                  <p class="xp-itens">BootCamp: Azure AI</p>
-                </div>
-
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">02/25</h4>
-                  <p class="xp-itens">Docker</p>
-                  <ul>
-                    <li>Containers</li>
-                    <li>Imagens</li>
-                    <li>Builds</li>
-                    <li>Docker Hub</li>
-                    <li>Docker Compose</li>
-                    <li>Multi Stage</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">03/25</h4>
-                  <p class="xp-itens">Projeto: Docker Jupyter Environment</p>
-                  <ul>
-                    <li>Docker Host</li>
-                    <li>Supply Chain</li>
-                    <li>Jupyter</li>
-                    <li>TensorFlow</li>
-                    <li>Python</li>
-                    <li>Alpine Linux</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/docker-jupyter.png" class="img-destaque" alt="Certificado Docker Jupyter">
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">06/25</h4>
-                  <p class="xp-itens">Curso: Redes Neurais e Perceptrons</p>
-                  <ul>
-                    <li>Arquiteturas de RNN's</li>
-                    <li>Redes do tipo Adaline e Madaline</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">09/25</h4>
-                  <p class="xp-itens">Projeto: DailyFlix — Anotações pessoais no estilo Netflix</p>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">11/25</h4>
-                  <p class="xp-itens">Projeto: BoiAPI — Dados nacionais do mercado de Bovinocultura</p>
-                  <img src="layout/images/boiapi.png" class="img-item" alt="BoiAPI screenshot">
-                </div>
-
-                <div class="linha-item item-longo">
-                  <h4 class="date-item">01/26</h4>
-                  <p class="xp-itens">Rust</p>
-                  <ul>
-                    <li>Ownership</li>
-                    <li>Borrow</li>
-                    <li>Cargo</li>
-                  </ul>
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">02/26</h4>
-                  <p class="xp-itens">Freelancer: GetNinjas — Desenvolvedor, serviços de qualidade e acessíveis</p>
-                </div>
-
-                <div class="linha-item item-longo2">
-                  <h4 class="date-item">04/26</h4>
-                  <p class="xp-itens">DRF: APIs de alto desempenho</p>
-                  <img src="layout/servicos/Django REST.svg" class="img-item" alt="Django REST Framework">
-                </div>
-
-                <div class="linha-item item-curto">
-                  <h4 class="date-item">06/26</h4>
-                  <p class="xp-itens">Iced: Interfaces dinâmicas com Rust</p>
-                </div>
-
-                <div class="linha-item item-redondo">
-                  <img src="layout/images/iced.jpg" class="img-destaque" alt="Iced Rust GUI">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section id="contato" class="cta-section" aria-labelledby="cta-title">
-      <div class="container">
-        <h2 id="cta-title" class="text-display text-display-3xl text-primary cta-title">Vamos construir algo juntos?</h2>
-        <p class="text-body-lg cta-desc">Tenho disponibilidade para novos projetos a partir de janeiro. Seja um MVP, uma API, um modelo em produção ou uma mentoria técnica — me chama e a gente alinha expectativas.</p>
-        <div class="cta-buttons">
-          <a href="mailto:vinyciusassisfonseca@gmail.com?subject=Novo%20projeto%20-%20Vinycius%20Assis" class="btn btn-primary btn-lg">Enviar e-mail</a>
-          <a href="https://wa.me/5533999347743?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar" class="btn btn-outline btn-lg" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo">VA</div>
-          <p class="footer-tagline">Desenvolvedor Full Stack focado em Python, Rust e Machine Learning. Código limpo, arquitetura pensada, entrega real.</p>
-          <div style="margin-top: var(--space-6); display: flex; gap: var(--space-3);">
-            <a href="mailto:vinyciusassisfonseca@gmail.com" class="footer-social" aria-label="E-mail" style="width: auto; padding: 0 var(--space-3); background: transparent; color: var(--color-neutral-400);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </a>
-            <a href="https://github.com/Vinyassis01" class="footer-social" aria-label="GitHub" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path>
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/vinycius-assis-fonseca-a74847272/" class="footer-social" aria-label="LinkedIn" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227.792 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <nav class="footer-column" aria-label="Navegação">
-          <h3 class="footer-column-title">Navegação</h3>
-          <ul class="footer-links">
+        <div class="carousel-container">
+            <div class="phrase"><h1>Veja o mundo com novos olhos</h1></div>
+            <div class="phrase"><h1>Software acessível, seguro e de alta qualidade</h1></div>
+            <div class="phrase"><h1>Para que <br>você...</h1></div>
+        </div>    
+        <nav id="mobile">
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
             <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#sobre">Experiência</a></li>
-            <li><a href="#contato">Contato</a></li>
-            <li><a href="https://github.com/Vinyassis01" target="_blank" rel="noopener">GitHub</a></li>
-          </ul>
+            <li><a href="#contatos">Contato</a></li>
+            <li><a href="#servicos">Servicos</a></li>
+        </ul>
         </nav>
-
-        <nav class="footer-column" aria-label="Tecnologias">
-          <h3 class="footer-column-title">Tecnologias</h3>
-          <ul class="footer-links">
-            <li><a href="#">Python & Django</a></li>
-            <li><a href="#">Rust & Actix</a></li>
-            <li><a href="#">TensorFlow & ML</a></li>
-            <li><a href="#">Docker & Kubernetes</a></li>
-            <li><a href="#">PostgreSQL & Redis</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-column" aria-label="Links úteis">
-          <h3 class="footer-column-title">Links úteis</h3>
-          <ul class="footer-links">
-            <li><a href="https://github.com/Vinyassis01?tab=repositories" target="_blank" rel="noopener">Repositórios públicos</a></li>
-            <li><a href="https://hub.docker.com/u/vinyciusassis" target="_blank" rel="noopener">Docker Hub</a></li>
-            <li><a href="https://www.linkedin.com/in/vinycius-assis-fonseca-a74847272/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="mailto:vinyciusassisfonseca@gmail.com">Enviar e-mail</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copyright">© 2025 Vinycius Assis Fonseca. Construído com Inter, JetBrains Mono e muito café.</p>
-        <div class="footer-social" aria-label="Redes sociais">
-          <a href="https://github.com/Vinyassis01" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/vinycius-assis-fonseca-a74847272/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227.792 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
-            </svg>
-          </a>
-          <a href="mailto:vinyciusassisfonseca@gmail.com" aria-label="E-mail">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
     </div>
-  </footer>
+  
+    <!-- Lado Direito - 60% com Trilho de Scroll e Pilha de Imagens -->
+    <div class="content-right" id="image-scroll-track">
+        <div class="sticky-stack-container">
+            <!-- Pilha com as 3 Imagens -->
+            <div class="image-card" style="background-image: url('layout/images/IMG_20260914_074303.jpg');"></div>
+            <div class="image-card" style="background-image: url('layout/images/IMG_20260708_145501.jpg');"></div>
+            <div class="image-card" style="background-image: url('layout/images/IMG_20260704_163224.jpg');"></div>
+        </div>
+    </div>
 
-  <script>
-    // ============================================================
-    // Network Canvas — Particle System with Mouse Interaction
-    // ============================================================
-    (function() {
-      const canvas = document.getElementById('canvas-network');
-      if (!canvas) return;
+</section>
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        canvas.style.display = 'none';
-        return;
-      }
+</header>
 
-      const ctx = canvas.getContext('2d');
-      let particlesArray = [];
-      let mouse = { x: null, y: null, radius: 120 };
-      let animationId = null;
+<main>  
+<!-- Sobre ok desktop 768px-->
 
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+<!-- remover apos o natal e ano novo -->
+<section id="sobre" class="hidden-section">
+    <h2>Árvore de natal</h2>
+        <p class="sobre-intro">Crie sua arvore de natal personalizada, do seu jeito, do seu estilo</p>
+        <a href="layout/index-arvore-personalizável.html" class="btn-detalhes">
+            <i class="fas fa-code-branch"></i> Monte sua árvore</a>
+</section>
 
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      window.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-      });
 
-      class Particle {
-        constructor(x, y, directionX, directionY, size, color) {
-          this.x = x;
-          this.y = y;
-          this.directionX = directionX;
-          this.directionY = directionY;
-          this.size = size;
-          this.color = color;
-        }
+<section id="sobre" class="hidden-section">
+    <h2>Sobre Mim</h2>
+        <p class="sobre-intro">Atuo como Desenvolvedor Fullstack Jr desde 2024,meu trabalho tem sido focado na criação de soluções eficientes :
+        sistemas web com Django e Flask como sites, sistemas de gestao (estoque, recursos, pessoal), coleta, limpeza de dados para a extracao de informacoes relevantes dentro de dados volumosos e muitas vezes desconexos, para melhorar a tomada de decisao em diversos aspectos.
+        E Machine Learning, um termo tecnico para o desenvolvimento de Inteligencia Artificial, com experiências em TensorFlow e scikit-learn, ferramentas de treinamento e gestao de modelos de IA .
+        Busco aplicar minhas habilidades em soluções práticas e eficientes que possam contribuir com os ideais da sua empresa, com suas necessidades, com o desenvolvimento ágil de software no mundo open source, linux para softwares mais seguros, escalaveis e que, sobretudo contribuam para o crescimento e melhoria daqueles que o usam .
+    </p>
+    
+    <h2>Experiência</h2>
+    <section class="experiencia-container">
+    <!--
+     <p><strong>Projetos de automação com Python:</strong> Automação de eventos e ações repetitivas com agilidade e segurança</p>
+        <ul>
+            <li>Automação de tarefas</li>
+            <li>Redução de trabalhos repetitivos</li>
+            <li>Aumento de produtividade</li>
+            <li>Simplificação de processos</li>
+        </ul>
+    </div>
+        -->
 
-        draw() {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-          ctx.fillStyle = this.color;
-          ctx.fill();
-        }
+    <div>
+        <p><strong>Sistemas de gestão com Python e Rust com UI prática e intuitiva:</strong> Interfaces intuitivas e modernas aliadas a sistemas ágeis e seguros</p>
+        <ul>
+            <li>Gestão de diversos recursos</li>
+            <li>Segurança e velocidade</li>
+            <li>Prático e intuitivo</li>
+            <li>Cálculos e recursos completos</li>
+        </ul>
+    </div>
 
-        update() {
-          if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
-          if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+    <div>
+        <p><strong>Coleta e limpeza de dados através de web scraping:</strong> Coleta de dados na web, banco de dados e diversas fontes para decisões técnicas e fundamentadas</p>
+        <ul>
+            <li>Extração de múltiplas fontes</li>
+            <li>Informações assertivas</li>
+            <li>Análise de características</li>
+            <li>Dados limpos e organizados</li>
+        </ul>
+    </div>
 
-          // Mouse interaction
-          if (mouse.x !== null && mouse.y !== null) {
-            const dx = mouse.x - this.x;
-            const dy = mouse.y - this.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance < mouse.radius + this.size) {
-              const force = (mouse.radius - distance) / mouse.radius * 0.5;
-              if (mouse.x < this.x && this.x < canvas.width - this.size * 10) this.x += force * 3;
-              if (mouse.x > this.x && this.x > this.size * 10) this.x -= force * 3;
-              if (mouse.y < this.y && this.y < canvas.height - this.size * 10) this.y += force * 3;
-              if (mouse.y > this.y && this.y > this.size * 10) this.y -= force * 3;
+    <div>
+        <p><strong>Treinamento e otimização de modelos de IA com scikit-learn e TensorFlow:</strong> Desenvolvimento de sistemas inteligentes com dados reais, para soluções reais</p>
+        <ul>
+            <li>Criação de Datasets</li>
+            <li>Gestão de dados</li>
+            <li>Análise de métodos</li>
+            <li>Treinamento e avaliação</li>
+        </ul>
+    </div>
+
+    <div>
+        <p><strong>Otimização de hiperparâmetros e redução de dimensionalidade:</strong> Redução de viés e alucinações, otimização de parâmetros e redução de custos</p>
+        <ul>
+            <li>Retrieve-Augmented-Generator (RAG)</li>
+            <li>Ajuste de parâmetros</li>
+            <li>Redução do viés</li>
+            <li>Validação cruzada</li>
+        </ul>
+    </div>
+    </section>
+
+    <!-- carrosell de linha do tempo -->
+    <div class="carrossel-wrapper">
+        <div class="timeline">
+            <div class="linha">
+
+                <div class="linha-item-none">
+                    <p><!-- apenas para maner espaco no inico do carrosel --></p>
+                </div>
+
+                <div class="linha-item">
+                    <p><!-- apenas para maner espaco no inico do carrosel --></p>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">06/23</h4>
+                    <p class="xp-itens">Comecando pela base : Logica, Variaveis e controle de fluxo</p>
+                    <img src="layout/images/logica-e-controle-de-fluxo.png" class="img-item">
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">08/23</h4>
+                    <p class="xp-itens">Comecando com Python : Estruturas de dados e fluxo de programas</p>
+                </div>
+
+                <div class="linha-item ">
+                    <h4 class="date-item">10/23</h4>
+                    <p class="xp-itens">Backend AI Python :<br> tipagem e classes em python, IA para desenvolvimento</p>
+                    
+                </div>
+
+                <!-- foto do certificado -->
+                <div class="linha-item item-redondo">
+                    <img src="layout/images/backend-python.jpg" class="img-destaque">
+                </div>
+
+                <div class="linha-item item-longo">
+                    <h4 class="date-item">02/24</h4>
+                    <p class="xp-itens">Introducao a IA e Machine Learning</p>
+                    <ul>
+                        <li>Perceptrons e Transformers</li>
+                        <li>Aprendizado de maquina</li>
+                        <li>Visao Computacional</li>
+                        <li>Redes Neurais</li>
+                        <li>Arquiteturas de IA</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">02/24</h4>
+                    <p class="xp-itens">Projeto WebIta : <br> Sistema para<br> e-commerce de produtos locais</p>
+                    <ul>
+                        <li>Arquitetura</li>
+                        <li>Design</li>
+                        <li>Modularidade</li>
+                        <li>Performance</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">03/24</h4>
+                    <p class="xp-itens">Visao Computacional com YOLO</p>
+                </div>
+                
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">05/24</h4>
+                    <p class="xp-itens">Bootcamp : Machine Learning Treaning</p>
+                    <ul>
+                        <li>TensorFlow</li>
+                        <li>Scikit-learn</li>
+                    </ul>
+                    <img src="layout/images/bootcamp-machine-learning.jpg" class="img-destaque">
+                </div>
+
+                <div class="linha-item">
+                    <h4 class="date-item">06/24</h4>
+                    <p class="xp-itens">Projeto STRIDE :<br>
+                    vulnerabilidades<br> em sistemas web</p>
+                </div>
+
+                <div class="linha-item item-longo">
+                    <h4 class="date-item">08/24</h4>
+                    <p class="xp-itens">Projeto YOLO :<br>
+                        Reconhecimento <br>facial e identificao</p>
+                    <ul>
+                        <li>Identificacao</li>
+                        <li>Avaliacao</li>
+                        <li>Classificao</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-redondo">
+                    <!-- foto do certificado -->
+                    <img src="layout/images/YOLO.jpg" class="img-destaque">
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">10/24</h4>
+                    <p class="xp-itens">Freelancer : 99 Freelas<br>Desenvolvedor, servicos de qualidade e acessiveis </p>
+                </div>
+
+                <div class="linha-item item-largo">
+                    <h4 class="date-item">12/24</h4>
+                    <p class="xp-itens">BootCamp :<br> Azure AI</p>
+                </div>
+
+                <div class="linha-item item-longo">
+                    <h4 class="date-item">02/25</h4>
+                    <p class="xp-itens">Docker</p>
+                    <ul>
+                        <li>Containers</li>
+                        <li>Imagens</li>
+                        <li>Builds</li>
+                        <li>Docker Hub</li>
+                        <li>Docker Compose</li>
+                        <li>Multi Stage</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">03/25</h4>
+                    <p class="xp-itens">Projeto :<br>Docker Jupyter<br> Enviroment</p>
+                    <ul>
+                        <li>Docker Host</li>
+                        <li>Supply Chain</li>
+                        <li>Jupyter</li>
+                        <li>TensorFlow</li>
+                        <li>Python</li>
+                        <li>Alpine Linux</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-redondo">
+                    <!-- foto do certificado -->
+                    <img src="layout/images/docker-jupyter.png" class="img-destaque">
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">06/25</h4>
+                    <p class="xp-itens">Curso : Redes Neurais e Perceptrons</p>
+                    <ul>
+                        <li>Arquiteturas de RNN's</li>
+                        <li>Redes do tipo Adaline e Madaline</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">09/25</h4>
+                    <p class="xp-itens">Projeto : DaillyFlix</p>
+                    <p class="xp-itens">Anotacoes pessoais no estilo da netflix</p>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">11/25</h4>
+                    <p class="xp-itens">Projeto : BoiAPI <br>Dados nacionais do mercado
+                    de Bovinocultura</p>
+                    <img src="layout/images/boiapi.png" class="img-item">
+                </div>
+
+                <div class="linha-item item-longo">
+                     <h4 class="date-item">01/26</h4>
+                     <p class="xp-itens">Rust</p>
+                     <ul>
+                         <li>Ownership</li>
+                         <li>Borrow</li>
+                         <li>Cargo</li>
+                     </ul>
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">02/26</h4>
+                    <p class="xp-itens">Freelancer : GetNinjas<br>Desenvolvedor, servicos de qualidade e acessiveis </p>
+                </div>
+
+                 <div class="linha-item item-longo2">
+                    <h4 class="date-item">04/26</h4>
+                    <p class="xp-itens">DRF : API's de alto desempenho</p>
+                    <img src="layout/servicos/Django REST.svg" class="img-item">
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">06/26</h4>
+                    <p>Iced : Rust Interfaces dinamicas com Rust </p>
+                </div>
+
+                <div class="linha-item item-redondo">
+                   <img src="layout/images/iced.jpg" class="img-destaque">
+                </div>
+
+
+
+                 <div class="linha-item-none">
+                    <p><!-- apenas para maner espaco no inico do carrosel --></p>
+                </div>
+
+                <div class="linha-item">
+                    <p><!-- apenas para maner espaco no inico do carrosel --></p>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">06/23</h4>
+                    <p class="xp-itens">Comecando pela base : Logica, Variaveis e controle de fluxo</p>
+                    <img src="layout/images/logica-e-controle-de-fluxo.png" class="img-item">
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">08/23</h4>
+                    <p class="xp-itens">Comecando com Python : Estruturas de dados e fluxo de programas</p>
+                </div>
+
+                <div class="linha-item ">
+                    <h4 class="date-item">10/23</h4>
+                    <p class="xp-itens">Backend AI Python :<br> tipagem e classes em python, IA para desenvolvimento</p>
+                    
+                </div>
+
+                <!-- foto do certificado -->
+                <div class="linha-item item-redondo">
+                    <img src="layout/images/backend-python.jpg" class="img-destaque">
+                </div>
+
+                <div class="linha-item item-longo">
+                    <h4 class="date-item">02/24</h4>
+                    <p class="xp-itens">Introducao a IA e Machine Learning</p>
+                    <ul>
+                        <li>Perceptrons e Transformers</li>
+                        <li>Aprendizado de maquina</li>
+                        <li>Visao Computacional</li>
+                        <li>Redes Neurais</li>
+                        <li>Arquiteturas de IA</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">02/24</h4>
+                    <p class="xp-itens">Projeto WebIta : <br> Sistema para<br> e-commerce de produtos locais</p>
+                    <ul>
+                        <li>Arquitetura</li>
+                        <li>Design</li>
+                        <li>Modularidade</li>
+                        <li>Performance</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">03/24</h4>
+                    <p class="xp-itens">Visao Computacional com YOLO</p>
+                </div>
+                
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">05/24</h4>
+                    <p class="xp-itens">Bootcamp : Machine Learning Treaning</p>
+                    <ul>
+                        <li>TensorFlow</li>
+                        <li>Scikit-learn</li>
+                    </ul>
+                    <img src="layout/images/bootcamp-machine-learning.jpg" class="img-destaque">
+                </div>
+
+                <div class="linha-item">
+                    <h4 class="date-item">06/24</h4>
+                    <p class="xp-itens">Projeto STRIDE :<br>
+                    vulnerabilidades<br> em sistemas web</p>
+                </div>
+
+                <div class="linha-item item-longo">
+                    <h4 class="date-item">08/24</h4>
+                    <p class="xp-itens">Projeto YOLO :<br>
+                        Reconhecimento <br>facial e identificao</p>
+                    <ul>
+                        <li>Identificacao</li>
+                        <li>Avaliacao</li>
+                        <li>Classificao</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-redondo">
+                    <!-- foto do certificado -->
+                    <img src="layout/images/YOLO.jpg" class="img-destaque">
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">10/24</h4>
+                    <p class="xp-itens">Freelancer : 99 Freelas<br>Desenvolvedor, servicos de qualidade e acessiveis </p>
+                </div>
+
+                <div class="linha-item item-largo">
+                    <h4 class="date-item">12/24</h4>
+                    <p class="xp-itens">BootCamp :<br> Azure AI</p>
+                </div>
+
+                <div class="linha-item item-longo">
+                    <h4 class="date-item">02/25</h4>
+                    <p class="xp-itens">Docker</p>
+                    <ul>
+                        <li>Containers</li>
+                        <li>Imagens</li>
+                        <li>Builds</li>
+                        <li>Docker Hub</li>
+                        <li>Docker Compose</li>
+                        <li>Multi Stage</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">03/25</h4>
+                    <p class="xp-itens">Projeto :<br>Docker Jupyter<br> Enviroment</p>
+                    <ul>
+                        <li>Docker Host</li>
+                        <li>Supply Chain</li>
+                        <li>Jupyter</li>
+                        <li>TensorFlow</li>
+                        <li>Python</li>
+                        <li>Alpine Linux</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-redondo">
+                    <!-- foto do certificado -->
+                    <img src="layout/images/docker-jupyter.png" class="img-destaque">
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">06/25</h4>
+                    <p class="xp-itens">Curso : Redes Neurais e Perceptrons</p>
+                    <ul>
+                        <li>Arquiteturas de RNN's</li>
+                        <li>Redes do tipo Adaline e Madaline</li>
+                    </ul>
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">09/25</h4>
+                    <p class="xp-itens">Projeto : DaillyFlix</p>
+                    <p class="xp-itens">Anotacoes pessoais no estilo da netflix</p>
+                </div>
+
+                <div class="linha-item item-longo2">
+                    <h4 class="date-item">11/25</h4>
+                    <p class="xp-itens">Projeto : BoiAPI <br>Dados nacionais do mercado
+                    de Bovinocultura</p>
+                    <img src="layout/images/boiapi.png" class="img-item">
+                </div>
+
+                <div class="linha-item item-longo">
+                     <h4 class="date-item">01/26</h4>
+                     <p class="xp-itens">Rust</p>
+                     <ul>
+                         <li>Ownership</li>
+                         <li>Borrow</li>
+                         <li>Cargo</li>
+                     </ul>
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">02/26</h4>
+                    <p class="xp-itens">Freelancer : GetNinjas<br>Desenvolvedor, servicos de qualidade e acessiveis </p>
+                </div>
+
+                 <div class="linha-item item-longo2">
+                    <h4 class="date-item">04/26</h4>
+                    <p class="xp-itens">DRF : API's de alto desempenho</p>
+                    <img src="layout/servicos/Django REST.svg" class="img-item">
+                </div>
+
+                <div class="linha-item item-curto">
+                    <h4 class="date-item">06/26</h4>
+                    <p>Iced : Rust Interfaces dinamicas com Rust </p>
+                </div>
+
+                <div class="linha-item item-redondo">
+                   <img src="layout/images/iced.jpg" class="img-destaque">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="bento-container">
+    <div class="sobre-card card-grande">
+            <h3>Habilidades</h3>
+            <ul class="lista-customizada">
+                <li>Python, Django, TensorFlow </li>
+                <li>Linux, Machine Learning</li>
+                <li>Docker, Rust, Kubernetes</li>
+                <li>Scikit-learn, HTML, CSS, UI</li>
+                <li>Github, linux, Flet, Node.js</li>
+                <li>MongoDB, SQLite, JavaScript</li>
+            </ul>
+    </div>
+
+    <div class="sobre-card card-grande" id="mobile">
+            <h3>Educação</h3>
+            <ul class="lista-customizada">
+                <li> Python BackEnd AI</li>
+                <li> Azure Agents</li> 
+                <li> Machine Learning Training - DIO</li>
+                <li> Model Context Protocol - Anthropic</li>
+                <li> Perceptrons - Aprenda mais MEC</li>
+            </ul>
+        <div id="overlay" onclick="closeAllCards()"></div>
+    </div>
+
+    </div>
+</section>
+
+<!-- Servicos ok desktop 768px-->
+<section id="servicos" class="hidden-section">
+    <h2>Meus Servicos</h2> 
+    <p class="sobre-intro">Nesta secao você podera saber mais sobre os servico prestados, como posso atender suas necessidades e regras do seu negocio, estes sao os meus servicos que podem transformar de forma agil e inteligente a sua empresa, sua rotina, trazer eficiencia e praticidade no cotidiano de um empreendedor, Nesta secao estao detalhados de forma breve os servicos oferecidos e como cada, pode impactar na sua rotina, para saber mais clique no botao logo abaixo .</p>
+
+    <div class="bento-container">
+        <article class="sobre-card card-large">
+            <h3>Desenvolvimento de Sites</h3>
+            <p> Desenvolvimento, teste e implementacao de sites altamente personalizaveis e eficientes
+            abrangendo todas as suas necessidades e sua imaginacao, com software seguro e confiavel o sucesso 
+            e o proximo passo</p>
+            <img src="layout/images/site.jpeg" class="img-service-site" id="mobile">
+        </article>
+        <article class="sobre-card card-largo">
+            <h3>Construcao de Banco De Dados</h3>
+            <p>Desenvolvimento de estruturas robustas de banco de dados, seguras e escalaveis para performance nos diferentes cenarios de uso,<p id="mobile">altamente personalizavel, de acordo com sua necessidade e orcamentos vc tera um sistema robusto e seguro</p></p>
+        </article>
+
+        <article class="sobre-card card-largo" id="mobile">
+            <h3>Desenvolvimento de API's</h3>
+            <p> Todo software ou sistema precisa se comunicar, construo API's personalizadas para suas necessidades, rapidas
+            seguras e intuitivas , conectando os dados aonde estejam com quem toma as decisoes e faz acontecer .</p>
+        </article>
+
+        <article class="sobre-card card-largo" id="mobile">
+            <h3>Coleta de dados e limpeza</h3>
+            <p> Saber as informacoes corretas e tudo, Crio sistemas que coletam as informacoes relevantes e necessarias para 
+            sua tomada de decisao, de forma clara, etica e responsavel para que vc possa ter em suas maos as mais robustas
+        informacoes para sua tomada de decisao .</p>
+        </article>
+
+        <article class="sobre-card card-largo">
+            <h3>Software Personalizado</h3>
+            <p> Aqui vc podera descrever suas necessidades, sua situacao para a criacao e implementacao
+            de um software proprio exclusivo para sua necessidade .</p>
+        </article>
+    </div>
+
+</section>
+
+<!-- Projetos ok desktop 768px -->
+<section id="projetos" class="hidden-section">
+            <h2>Meus Projetos</h2>
+            <p class="sobre-intro">Nesta secao apresento brevemente meus projetos principais alguns com maior complexidade e outros ainda em fase mais inicial, esta secao apresenta breves detalhes e o conceito principal de cada um, para maiores detalhes basta clicar em "detalhes" que vc podera encontrar detalhes tecnicos e escolhas de design e podera contribuir .</p>
+            <div class="projetos-grid">
+
+                <!-- boi API -->
+                <article class="projeto-card card-grande">
+                    <div class="projeto-imagem">
+                        <img src="layout/images/boiapi.png" alt="BoiAPI" class="img_project">
+                    </div>
+                    <div class="projeto-conteudo">
+                        <h3>BoiAPI</h3>
+                        <p>Uma API desenvolvida Django Rest Framework ,a api fornece os dados referentes aos valores da arroba do 
+                        boi e animais semelhantes como vaca, novillhas e garrotes ,tendo como objetivo o acesso facil e confiavel
+                        a dados para sistemas do agronegocio .</p>
+                        <div class="projeto-tags">
+                            <span class="tag">DRF</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Beautiful Soap</span>
+                            <span class="tag">Json</span>
+                            <span class="tag">Django</span>
+                        </div>
+                        
+                    </div>
+                </article>
+
+                <!-- STRIDE -->
+                <article class="projeto-card card-pequeno" id="mobile">
+                   
+                    <div class="projeto-conteudo">
+                        <h3>STRIDE - logs gemini API</h3>
+                        <p>Um sistema para a avaliacao de vulnerabilidades de codigos no modelo STRIDE com a API do gemini .</p>
+                        <div class="projeto-tags">
+                            <span class="tag">API</span>
+                            <span class="tag">gemini</span>
+                            <span class="tag">Python</span>
+                        </div>
+                       
+                    </div>
+                </article>
+
+                
+                <!-- docker jupyter -->
+                <article class="projeto-card card-pequeno" id="mobile">
+                    
+                    <div class="projeto-conteudo">
+                        <h3>Docker enviroment Jupyter</h3>
+                        <p>Um ambiente python Jupyter preparado para desenvolvimento e teste com Scikit-learn .</p>
+
+                        <div class="projeto-tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">tensorFlow</span>
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">Jupyter</span>
+                            <span class="tag">DockerHub</span>
+                        </div>
+                       
+                    </div>
+                </article>
+
+                <!-- recomendation -->
+                <article class="projeto-card card-pequeno" id="mobile">
+                    <div class="projeto-conteudo">
+                        <h3>Ml - Recomendation</h3>
+                        <p>Um projeto de recomendacao de imagens similares desenvolvido com python e Scikit-learn .</p>
+                        <div class="projeto-tags">
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">TensorFlow</span>
+                        </div>
+                        
+                    </div>
+                </article>
+
+                <!-- daillyflix -->
+                <article class="projeto-card card-grande">
+                    <div class="projeto-imagem">
+                        <img src="layout/images/dailliflix.png" alt="Daillyflix" class="img_project">
+                    </div>
+                    <div class="projeto-conteudo">
+                        <h3>DaillyFlix web</h3>
+                        <p>Um diario web no estilo da netflix para o upload e organizacao de fotos e videos (momentos)
+                        pessoais em um formato similar a uma serie ou filme para uma experiencia confortavel e 
+                        alegre com personalizacao total de conteudo </p>
+                        <div class="projeto-tags">
+                            <span class="tag">Django</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        
+                    </div>
+                </article>
+
+                <!-- transfer learning -->
+                <article class="projeto-card card-pequeno" id="mobile">
+                    <div class="projeto-conteudo">
+                        <h3>ML - Transfer Learning</h3>
+                        <p>Um projeto de transferencia de aprendizado ,utilizando o conhecimento adquirido de um modelo
+                            pre treinado, e adicionando novas camadas .</p>
+                        <div class="projeto-tags">
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">tensorflow</span>
+                        </div>
+                       
+                    </div>
+                </article>
+                
+            </div>
+</section>
+
+<!-- Contatos ok desktop 768px-->
+<section id="contatos" class="hidden-section">  
+    <h2>Contatos</h2>
+    <p class="sobre-intro"> Nesta secao disponibilizo meus contatos,  atttraves destes você podera conversar sobre meus servicos, tecnologias, curiosidades do mundo tech, como contribuir, conhecer meus trabalhos e entrar em contato para solicitar um orcamento personalizado para suas necessidades .</p>
+
+    <div class="projetos-grid">
+  <!-- Card Principal: Terminal / API -->
+    <div class="card card-grande" id="mobile">
+        <div class="status-badge"><span class="dot"></span> Online para Freelas</div>
+        <h3><i class="fas fa-terminal"></i> contact_api.py</h3>
+        <div class="code-block">
+            <span style="color: #ff7b72;">import</span> backend_dev<br><br>
+            me = backend_dev.<span style="color: #d2a8ff;">get_info</span>(name=<span style="color: #a5d6ff;">"Vinycius Assis Fonseca"</span>)<br>
+            <span style="color: #ff7b72;">if</span> project_urgent:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;me.<span style="color: #d2a8ff;">send_email</span>(subject=<span style="color: #a5d6ff;">"Novo Projeto"</span>)
+        </div>
+        <a href="mailto:vinyciusassisfonseca@gmail.com?subject=Gostaria%20de%20conhecer%20melhor%20seus%20projetos&body=Olá,%20gostaria%20de%20saber..." class="btn-detalhes"><i class="fas fa-envelope"></i> Enviar Email</a>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="card card-pequeno">
+        <h3><i class="fab fa-whatsapp" style="color: #25d366;"></i> WhatsApp</h3>
+        <p>Tem alguma necessidade ? <br>automatizar processos ?</p>
+        <a href=https://wa.me/5533999347743text=Olá!%20Tenho%20uma%20sugestão style="color: var(--accent-color); text-decoration: none; font-size: 0.8rem;">WhatsApp</a>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="card card-pequeno">
+        <h3><i class="fab fa-linkedin" style="color: #0a66c2;"></i> LinkedIn</h3>
+        <p>Networking e discussões sobre o mundo tech.</p>
+        <a href="https://www.linkedin.com/in/vinycius-assis-fonseca-a74847272/" style="color: var(--accent-color); text-decoration: none; font-size: 0.8rem;">Conectar →</a>
+    </div>
+
+    <!-- GitHub / Contribuição -->
+    <div class="card card-longo" id="mobile">
+        <h3><i class="fab fa-github"></i> Open Source</h3>
+        <p>Sinta-se livre para contribuir ou fazer um fork.</p>
+        <ul style="padding-left: 15px; font-size: 0.8rem; color: #000;">
+            <li>Acesse o repositório</li>
+            <li>Abra um Pull Request</li>
+            <li>Seja claro nos commits</li>
+        </ul>
+        <a href="https://github.com/Vinyassis01" class="btn-detalhes">
+            <i class="fas fa-code-branch"></i> Ver GitHub
+        </a>
+    </div>
+
+    <!-- Localização / Disponibilidade -->
+    <div class="card card-largo">
+        <h3><i class="fas fa-map-marker-alt" style="color: #f85149;"></i> Disponibilidade</h3>
+        <p>Atuando em Minas Gerais para vagas <strong>Presenciais</strong> e disponível para todo o Brasil em regime <strong>Home Office</strong> (PJ) e Freelancer para software personalizado.</p>
+        <div style="margin-top: 10px; display: flex; gap: 10px;"><p style="margin:1px">
+            <span style="background: #23863622; color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; border: 1px solid var(--success);">Refatoração</span>
+            <span style="background: #58a6ff22; color: var(--accent-color); padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; border: 1px solid var(--accent-color);">Microserviços</span><br><br>
+            <span style="background: #23863622; color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; border: 1px solid var(--success);">Software personalizado</span>
+            <span style="background: #58a6ff22; color: var(--accent-color); padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; border: 1px solid var(--accent-color);">implementacao</span></p>
+        </div>
+    </div>
+    </div>
+</section>
+</main>
+
+<footer>
+        <p>&copy; 2026 Vinycius Assis Fonseca. Todos os direitos reservados.</p>
+        <nav class="social-links">
+            <a href="https://github.com./vinyassis01" aria-label="GitHub">GitHub</a>
+            <a href="https://www.linkedin.com/in/vinycius-assis-fonseca-a74847272/" aria-label="LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+        </nav>
+</footer>
+
+<script>
+    const track = document.getElementById('image-scroll-track');
+    const cards = document.querySelectorAll('.image-card');
+
+    window.addEventListener('scroll', () => {
+        // Calcula o progresso de rolagem dentro do container direito
+        const rect = track.getBoundingClientRect();
+        const trackHeight = rect.height - window.innerHeight;
+        const scrolledIntoTrack = -rect.top;
+        
+        let progress = scrolledIntoTrack / trackHeight;
+        progress = Math.max(0, Math.min(0.2, progress));
+
+        cards.forEach((card, index) => {
+            if (index === 0) {
+                // Primeira Imagem: Abre para a ESQUERDA e inclina para baixo
+                let tx = progress * -380; // Deslocamento horizontal
+                let ty = progress * 80;   // Deslocamento vertical
+                let rot = progress * -45; // Rotação do leque (graus)
+                card.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotate(${rot}deg)`;
+            } 
+            else if (index === 1) {
+                // Segunda Imagem: Permanece mais centralizada, subindo levemente
+                let ty = progress * -30;
+                let rot = progress * 2;   // Leve inclinação para quebrar a simetria
+                card.style.transform = `translate3d(0px, ${ty}px, 0px) rotate(${rot}deg)`;
+            } 
+            else if (index === 2) {
+                // Terceira Imagem: Abre para a DIREITA e inclina para cima
+                let tx = progress * 480;  // Deslocamento horizontal
+                let ty = progress * -80;   // Deslocamento vertical
+                let rot = progress * 65;  // Rotação do leque (graus)
+                card.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotate(${rot}deg)`;
             }
-          }
-
-          this.x += this.directionX;
-          this.y += this.directionY;
-          this.draw();
-        }
-      }
-
-      function init() {
-        particlesArray = [];
-        const density = 14000; // Lower = more particles
-        const count = Math.min(300, Math.max(50, (canvas.width * canvas.height) / density));
-        for (let i = 0; i < count; i++) {
-          const size = Math.random() * 1.5 + 0.5;
-          const x = Math.random() * (canvas.width - size * 4) + size * 2;
-          const y = Math.random() * (canvas.height - size * 4) + size * 2;
-          const directionX = (Math.random() - 0.5) * 0.8;
-          const directionY = (Math.random() - 0.5) * 0.8;
-          // Use brand color with low opacity for particles
-          const opacity = 0.15 + Math.random() * 0.15;
-          const color = `rgba(88, 166, 255, ${opacity})`;
-          particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
-        }
-      }
-
-      function connect() {
-        const maxDistance = Math.min(canvas.width, canvas.height) / 5;
-        for (let a = 0; a < particlesArray.length; a++) {
-          for (let b = a; b < particlesArray.length; b++) {
-            const dx = particlesArray[a].x - particlesArray[b].x;
-            const dy = particlesArray[a].y - particlesArray[b].y;
-            const distance = dx * dx + dy * dy;
-            if (distance < maxDistance * maxDistance) {
-              const opacity = 0.03 * (1 - distance / (maxDistance * maxDistance));
-              ctx.strokeStyle = `rgba(88, 166, 255, ${opacity})`;
-              ctx.lineWidth = 0.5;
-              ctx.beginPath();
-              ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-              ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = 0; i < particlesArray.length; i++) {
-          particlesArray[i].update();
-        }
-        connect();
-        animationId = requestAnimationFrame(animate);
-      }
-
-      // Initialize
-      resizeCanvas();
-      init();
-      animate();
-
-      // Cleanup on page unload
-      window.addEventListener('beforeunload', () => {
-        if (animationId) cancelAnimationFrame(animationId);
-        window.removeEventListener('resize', resizeCanvas);
-      });
-    })();
-
-    // ============================================================
-    // Smooth scroll for anchor links
-    // ============================================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        const target = document.querySelector(targetId);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          history.pushState(null, '', targetId);
-        }
-      });
+        });
     });
 
-    // ============================================================
-    // Active nav link on scroll
-    // ============================================================
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach(link => {
-            link.style.color = link.getAttribute('href') === `#${id}` ? 'var(--color-brand)' : 'var(--color-text-secondary)';
-          });
+
+
+
+   
+    // animacao de load da pagina
+    const terminalText = document.getElementById('terminal-text');
+    const loader = document.getElementById('terminal-loader');
+    const startTime = Date.now();
+    const MIN_DURATION = 5000; // 5 segundos
+    
+    const messages = [
+        "vinycius@portfolio:~$ cargo build --release",
+        "Fetching dependencies...",
+        "Compiling bento-grid modules...",
+        "Initializing Python backend...",
+        "Optimizing Rust binaries...",
+        "Loading AI models (YOLO)...",
+        "Finalizing UI components...",
+        "System ready, Launching..."
+    ];
+    
+    let msgIndex = 0;
+    
+    // Função que cria o loop de mensagens no terminal
+    function updateTerminal() {
+        if (msgIndex < messages.length) {
+            const p = document.createElement('p');
+            p.textContent = `> ${messages[msgIndex]}`;
+            terminalText.appendChild(p);
+            msgIndex++;
+    
+            // Mantém apenas as últimas 6 mensagens visíveis
+            if (terminalText.childNodes.length > 6) {
+                terminalText.removeChild(terminalText.firstChild);
+            }
+        } else {
+            msgIndex = 0; // Reinicia o loop de mensagens
         }
-      });
-    }, { rootMargin: '-30% 0px -70% 0px', threshold: 0 });
-    sections.forEach(s => observer.observe(s));
-  </script>
+    }
+    
+    // Inicia o intervalo da animação (loop infinito)
+    const terminalInterval = setInterval(updateTerminal, 600);
+    
+    // Gerencia o fechamento após o carregamento e tempo mínimo
+    window.addEventListener('load', () => {
+        const elapsedTime = Date.now() - startTime;
+        const remainingTime = Math.max(0, MIN_DURATION - elapsedTime);
+    
+        setTimeout(() => {
+            clearInterval(terminalInterval);
+            loader.classList.add('loader-hidden');
+        }, remainingTime);
+    });
+
+
+    // particulas de efeito de network
+    const canvas = document.getElementById('canvas-network');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+    let mouse = {
+        x: null,
+        y: null,
+        radius: 100 // Raio de influência do mouse
+    };
+
+    // Ajusta o tamanho do canvas ao redimensionar a janela
+    window.addEventListener('resize', function() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        init();
+    });
+
+    // Captura movimento do mouse
+    window.addEventListener('mousemove', function(event) {
+        mouse.x = event.x;
+        mouse.y = event.y;
+    });
+    // Classe para criar cada ponto (nó) da rede
+    class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            // Desenha o ponto individual
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#d8e1e8'; // Azul brilhante
+                ctx.fill();
+            }
+
+            // Atualiza posição e verifica colisão com mouse
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                // Interação com o mouse (expansão/contração)
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < mouse.radius + this.size) {
+                    if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                        this.x += 3;
+                    }
+                    if (mouse.x > this.x && this.x > this.size * 10) {
+                        this.x -= 3;
+                    }
+                    if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                        this.y += 3;
+                    }
+                    if (mouse.y > this.y && this.y > this.size * 10) {
+                        this.y -= 3;
+                    }
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        // Cria a população de partículas
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 16000; // Densidade
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 2) - 1;
+                let directionY = (Math.random() * 2) - 1;
+                let color = '#000000';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        // Função para desenhar as linhas conectando os pontos próximos
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    // Se a distância for pequena o suficiente, desenha a linha
+                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = 'rgba(0 ,0 ,0,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Loop de animação
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        init();
+        animate();
+
+    const observerOpcoes = {
+    threshold: 0.15, // Dispara quando 15% da seção aparece
+    rootMargin: "0px 0px -50px 0px" // Dispara um pouco antes de tocar o fundo da tela
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            // Opcional: parar de observar após mostrar (animação ocorre só uma vez)
+            // observer.unobserve(entry.target);
+        } else {
+            // Se quiser que a animação aconteça toda vez que subir/descer o scroll:
+            entry.target.classList.remove('show');
+        }
+    });
+    }, observerOpcoes);
+
+    // Seleciona TODAS as seções que têm a classe
+    const todasAsSecoes = document.querySelectorAll('.hidden-section');
+
+    // Aplica o observador em cada uma delas
+    todasAsSecoes.forEach((secao) => {
+    observer.observe(secao);
+    });
+</script>
+
 </body>
 </html>
