@@ -1,0 +1,43 @@
+/* Botão de alternância de idioma PT | EN (logo abaixo do menu de navegação) */
+.lang-toggle {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0.75rem 0 0 1rem;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--border-color, #30363d);
+    border-radius: 999px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.lang-toggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #555;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    min-width: 52px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.lang-toggle button:hover {
+    color: var(--accent-color, #58a6ff);
+}
+
+.lang-toggle button[aria-pressed="true"] {
+    background: #1B263B;
+    color: #fff;
+}
+
+.lang-toggle button:focus-visible {
+    outline: 3px solid var(--accent-color, #58a6ff);
+    outline-offset: 2px;
+}

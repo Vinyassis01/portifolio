@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="layout/index.css">
     <link rel="stylesheet" type="text/css" href="layout/css/blocos experiencia.css">
     <link rel="stylesheet" type="text/css" href="layout/css/linha-do-tempo.css">
+    <link rel="stylesheet" href="layout/i18n.css">
     <script src="layout/index.js" defer></script>
 </head>
 <body> 
@@ -62,6 +63,10 @@
             <li><a href="#servicos">Servicos</a></li>
         </ul>
         </nav>
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+            <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
     </div>
   
     <!-- Lado Direito - 60% com Trilho de Scroll e Pilha de Imagens -->
@@ -1031,6 +1036,7 @@
     observer.observe(secao);
     });
 </script>
+<script src="layout/i18n.js" defer></script>
 
 </body>
 </html>
